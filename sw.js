@@ -1,6 +1,6 @@
 // Service worker: app-schil offline beschikbaar (op het dak is vaak geen bereik).
 // Planning (data/) en inleveren (api/) gaan altijd via het netwerk; de app bewaart zelf een kopie.
-const CACHE = 'dd-app-0.4.1';
+const CACHE = 'dd-app-0.4.2';
 const SCHIL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'standaard.json',
   'js/app.js', 'js/config.js', 'js/check.js', 'js/opslag.js', 'js/bron.js', 'js/fotos.js', 'js/invoer.js',
   'icons/icoon-192.png', 'icons/icoon-512.png'];

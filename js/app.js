@@ -5,7 +5,7 @@ import * as bron from './bron.js';
 import { verklein } from './fotos.js';
 import { pakket } from './invoer.js';
 
-export const APP_VERSIE = '0.4.1';
+export const APP_VERSIE = '0.4.2';
 const TABS = [['project', 'Project'], ['dak', 'Dak'], ['opbouw', 'Opbouw'], ['toetsing', 'Toetsing'], ['fotos', "Foto's"], ['inleveren', 'Controle']];
 const KEUZES = [['+', '+'], ['NC1', 'NC1'], ['NC2', 'NC2'], ['NVT', 'n.v.t.']];
 const S = { datum: null, stops: [], standaard: null, insp: null, fotos: [null, null, null, null], etiketten: [], parFotos: {}, tab: 'project', sheet: null, bezig: false, inst: { thema: 'auto' } };
@@ -36,20 +36,33 @@ function toast(tekst, soort = '') {
 
 // ---------- auto-bewaren ----------
 let bewaarTimer = null;
+let bezigBewaren = 0;
+function toonBewaren() {
+  const b = document.getElementById('bewaard');
+  if (!b) return;
+  const bezig = bezigBewaren > 0 || bewaarTimer !== null;
+  b.textContent = bezig ? 'Bewaren…' : 'Bewaard ✓';
+  b.classList.toggle('ok', !bezig);
+}
 function bewaar() {
   if (!S.insp) return;
   S.insp.gewijzigd = Date.now();
-  const b = document.getElementById('bewaard');
-  if (b) { b.textContent = 'Bewaren…'; b.classList.remove('ok'); }
   clearTimeout(bewaarTimer);
   bewaarTimer = setTimeout(bewaarNu, 300);
+  toonBewaren();
 }
 async function bewaarNu() {
   clearTimeout(bewaarTimer);
+  bewaarTimer = null;
   if (!S.insp) return;
-  await db.schrijf('inspecties', S.insp.id, S.insp);
-  const b = document.getElementById('bewaard');
-  if (b) { b.textContent = 'Bewaard ✓'; b.classList.add('ok'); }
+  bezigBewaren++;
+  toonBewaren();
+  try {
+    await db.schrijf('inspecties', S.insp.id, S.insp);
+  } finally {
+    bezigBewaren--;
+    toonBewaren();
+  }
 }
 async function bewaarFotos() {
   await db.schrijf('fotos', S.insp.id, S.fotos.map((f) => (f ? { blob: f.blob, naam: f.naam } : null)));
@@ -200,7 +213,8 @@ async function toonInspectie(id, tab) {
   S.tab = TABS.some(([t]) => t === tab) ? tab : 'project';
   const st = insp.stop;
   document.title = `${st.rapportnummer} — DD-app`;
-  const rechts = '<span id="bewaard" class="bewaard ok" aria-live="polite">Bewaard ✓</span>';
+  const bezig = bezigBewaren > 0 || bewaarTimer !== null;
+  const rechts = `<span id="bewaard" class="bewaard${bezig ? '' : ' ok'}" aria-live="polite">${bezig ? 'Bewaren…' : 'Bewaard ✓'}</span>`;
   app.innerHTML = kop({ titel: st.klantnaam, sub: `${esc(st.rapportnummer)} · ${esc(st.dd_nummer)} · ${esc(st.plaats)}`, terug: '#/vandaag', rechts })
     + `<nav class="tabs" aria-label="Onderdelen">${TABS.map(([t, n]) => `<a href="#/inspectie/${encodeURIComponent(id)}/${t}" class="tab${t === S.tab ? ' actief' : ''}" ${t === S.tab ? 'aria-current="page"' : ''} data-tab="${t}">${n}<span class="tab-tel" data-tel="${t}"></span></a>`).join('')}</nav>`
     + `<main class="inhoud met-balk" id="tabinhoud">${tabInhoud()}</main>`

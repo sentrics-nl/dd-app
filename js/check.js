@@ -77,6 +77,9 @@ export function snelleCheck(insp) {
   }
   if (dubbel.length) rood('R11', 'toetsing', 'meer dan één kruisje in rij(en): ' + dubbel.join(', '));
   if (zonder.length) rood('R11', 'toetsing', 'rij(en) zonder kruisje: ' + zonder.join(', '));
+  // nog niet bevestigd (groen vinkje): alleen een geheugensteun, blokkeert niet
+  const open = PARAGRAFEN.filter((p) => !perPar.get(p)?.nagelopen);
+  if (open.length) oranje('R11', 'toetsing', `${open.length === 1 ? '1 paragraaf' : open.length + ' paragrafen'} nog niet nagelopen: §${open.join(', §')}`);
 
   // NC zonder omschrijving; R13 aantal NC toetsing = NC-sectie
   const ncRijen = (insp.toetsing || []).filter((r) => ['NC1', 'NC2'].includes(r.keuze));
