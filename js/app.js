@@ -5,7 +5,7 @@ import * as bron from './bron.js';
 import { verklein } from './fotos.js';
 import { pakket } from './invoer.js';
 
-export const APP_VERSIE = '0.3.1';
+export const APP_VERSIE = '0.3.2';
 const TABS = [['project', 'Project'], ['dak', 'Dak'], ['opbouw', 'Opbouw'], ['toetsing', 'Toetsing'], ['fotos', "Foto's"], ['inleveren', 'Controle']];
 const KEUZES = [['+', '+'], ['NC1', 'NC1'], ['NC2', 'NC2'], ['NVT', 'n.v.t.']];
 const S = { datum: null, stops: [], standaard: null, insp: null, fotos: [null, null, null, null], etiketten: [], tab: 'project', sheet: null, bezig: false, inst: { thema: 'auto' } };
@@ -57,7 +57,14 @@ async function bewaarFotos() {
   const b = document.getElementById('bewaard');
   if (b) { b.textContent = 'Bewaard ✓'; b.classList.add('ok'); }
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') bewaarNu(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') bewaarNu(); else hervatInleveren(); });
+window.addEventListener('online', () => hervatInleveren());
+// onderbroken inleveren (app op de achtergrond, geen bereik): vanzelf opnieuw proberen
+function hervatInleveren() {
+  if (S.insp?.inleveren_hervatten && !S.bezig && navigator.onLine !== false && document.visibilityState === 'visible') {
+    setTimeout(() => { if (S.insp?.inleveren_hervatten && !S.bezig) { toast('Versturen wordt hervat…', 'groen'); inleveren(); } }, 1500);
+  }
+}
 
 // ---------- thema ----------
 function zetThema() { document.documentElement.dataset.thema = S.inst.thema; }
@@ -175,6 +182,7 @@ async function laadInspectie(id) {
   S.fotos = f.map((x) => (x ? { ...x, url: URL.createObjectURL(x.blob) } : null));
   S.etiketten.forEach((x) => URL.revokeObjectURL(x.url));
   S.etiketten = ((await db.lees('fotos', id + '/etiket')) || []).map((x) => ({ ...x, url: URL.createObjectURL(x.blob) }));
+  hervatInleveren();
   return insp;
 }
 
@@ -510,13 +518,17 @@ async function inleveren() {
       const k = document.getElementById('hoofdknop'); if (k) k.textContent = S.bezigTekst;
     });
     S.insp.status = 'ingeleverd';
+    delete S.insp.inleveren_hervatten;
     S.insp.ingeleverd_op = new Date().toISOString();
     S.insp.ingeleverd_map = uit.map || '';
     await bewaarNu();
     toast('Ingeleverd ✓', 'groen');
   } catch (e) {
     if (e instanceof bron.InlogNodig) toast('Eerst opnieuw inloggen bij Google (Instellingen of Vandaag). Alles blijft bewaard.', 'rood');
-    else toast('Inleveren lukt niet: ' + e.message + '. Alles blijft bewaard; probeer het later opnieuw.', 'rood');
+    else {
+      S.insp.inleveren_hervatten = true; await bewaarNu();
+      toast('Versturen onderbroken (' + e.message + '). De app probeert het vanzelf opnieuw zodra je hier terug bent of weer bereik hebt.', 'rood');
+    }
   } finally {
     S.bezig = false; S.bezigTekst = ''; herteken();
   }

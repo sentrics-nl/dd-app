@@ -177,8 +177,10 @@ export async function leverIn(rapportnaam, bestanden, voortgang = () => {}) {
     return uit;
   }
   const map = await mapId(['brievenbus', rapportnaam], true);
-  const r = await drive(`/files?q=${encodeURIComponent(`'${map}' in parents and trashed=false`)}&fields=files(id,name)&pageSize=100`);
-  const bestaand = new Map(((await r.json()).files || []).map((f) => [f.name, f.id]));
+  const r = await drive(`/files?q=${encodeURIComponent(`'${map}' in parents and trashed=false`)}&fields=files(id,name,size)&pageSize=100`);
+  const lijst = (await r.json()).files || [];
+  const bestaand = new Map(lijst.map((f) => [f.name, f.id]));
+  const grootte = new Map(lijst.map((f) => [f.name, Number(f.size)]));
   // eerst een oude invoer.json weghalen, zodat de Mac geen half vervangen map oppakt
   if (bestaand.has('invoer.json')) {
     await drive(`/files/${bestaand.get('invoer.json')}`, { method: 'DELETE' });
@@ -187,6 +189,8 @@ export async function leverIn(rapportnaam, bestanden, voortgang = () => {}) {
   const volgorde = [...bestanden.filter((b) => b.naam !== 'invoer.json'), ...bestanden.filter((b) => b.naam === 'invoer.json')];
   for (const [n, b] of volgorde.entries()) {
     voortgang(n + 1, volgorde.length, b.naam);
+    // foto die al (even groot) op Drive staat, bv. na een onderbroken poging: niet opnieuw sturen
+    if (b.naam !== 'invoer.json' && bestaand.has(b.naam) && grootte.get(b.naam) === b.blob.size) continue;
     await schrijfBestand(map, b.naam, b.blob, bestaand.get(b.naam));
   }
   const nieuw = new Set(bestanden.map((b) => b.naam));
