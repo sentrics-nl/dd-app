@@ -5,7 +5,7 @@ import * as bron from './bron.js';
 import { verklein } from './fotos.js';
 import { pakket } from './invoer.js';
 
-export const APP_VERSIE = '0.3.0';
+export const APP_VERSIE = '0.3.1';
 const TABS = [['project', 'Project'], ['dak', 'Dak'], ['opbouw', 'Opbouw'], ['toetsing', 'Toetsing'], ['fotos', "Foto's"], ['inleveren', 'Controle']];
 const KEUZES = [['+', '+'], ['NC1', 'NC1'], ['NC2', 'NC2'], ['NVT', 'n.v.t.']];
 const S = { datum: null, stops: [], standaard: null, insp: null, fotos: [null, null, null, null], etiketten: [], tab: 'project', sheet: null, bezig: false, inst: { thema: 'auto' } };
@@ -199,7 +199,7 @@ async function toonInspectie(id, tab) {
 }
 
 function hoofdTekst() {
-  if (S.bezig) return 'Bezig met inleveren…';
+  if (S.bezig) return S.bezigTekst || 'Bezig met inleveren…';
   const i = TABS.findIndex(([t]) => t === S.tab);
   if (i < TABS.length - 1) return `Verder: ${TABS[i + 1][1]}`;
   return S.insp.status === 'ingeleverd' ? 'Opnieuw inleveren' : 'Inleveren';
@@ -505,7 +505,10 @@ async function inleveren() {
   }
   S.bezig = true; herteken();
   try {
-    const uit = await bron.leverIn(S.insp.id, pakket(S.insp, S.fotos, APP_VERSIE, S.etiketten));
+    const uit = await bron.leverIn(S.insp.id, pakket(S.insp, S.fotos, APP_VERSIE, S.etiketten), (n, tot) => {
+      S.bezigTekst = `Versturen ${n} van ${tot}… app open houden`;
+      const k = document.getElementById('hoofdknop'); if (k) k.textContent = S.bezigTekst;
+    });
     S.insp.status = 'ingeleverd';
     S.insp.ingeleverd_op = new Date().toISOString();
     S.insp.ingeleverd_map = uit.map || '';
@@ -515,7 +518,7 @@ async function inleveren() {
     if (e instanceof bron.InlogNodig) toast('Eerst opnieuw inloggen bij Google (Instellingen of Vandaag). Alles blijft bewaard.', 'rood');
     else toast('Inleveren lukt niet: ' + e.message + '. Alles blijft bewaard; probeer het later opnieuw.', 'rood');
   } finally {
-    S.bezig = false; herteken();
+    S.bezig = false; S.bezigTekst = ''; herteken();
   }
 }
 

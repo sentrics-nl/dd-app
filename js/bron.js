@@ -75,10 +75,28 @@ const API = 'https://www.googleapis.com/drive/v3';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3';
 const MAP = 'application/vnd.google-apps.folder';
 
+// Eén verzoek met tijdslimiet. Een iPhone zet de pagina stil als je even een andere app opent;
+// zonder limiet wacht de app daarna eindeloos. Netwerkfouten en 5xx/429: tot 3 pogingen.
+const pauze = (ms) => new Promise((r) => setTimeout(r, ms));
+async function haal(url, opties, limietMs) {
+  for (let poging = 1; ; poging++) {
+    const ac = new AbortController();
+    const t = setTimeout(() => ac.abort(), limietMs);
+    try {
+      const r = await fetch(url, { ...opties, signal: ac.signal });
+      if ((r.status >= 500 || r.status === 429) && poging < 3) { await pauze(1500 * poging); continue; }
+      return r;
+    } catch (e) {
+      if (poging >= 3) throw new Error(ac.signal.aborted ? 'geen antwoord van Google Drive (verbinding of app op de achtergrond)' : 'geen verbinding');
+      await pauze(1500 * poging);
+    } finally { clearTimeout(t); }
+  }
+}
+
 async function drive(pad, opties = {}, basis = API) {
   const token = bewaardToken();
   if (!token) throw new InlogNodig();
-  const r = await fetch(basis + pad, { ...opties, headers: { Authorization: `Bearer ${token}`, ...(opties.headers || {}) } });
+  const r = await haal(basis + pad, { ...opties, headers: { Authorization: `Bearer ${token}`, ...(opties.headers || {}) } }, basis === UPLOAD ? 90000 : 30000);
   if (r.status === 401) { localStorage.removeItem('dd-token'); throw new InlogNodig(); }
   if (!r.ok) {
     let t = await r.text().catch(() => '');
@@ -146,7 +164,7 @@ export async function laadVorig(klantcode) {
 
 // bestanden: [{naam, blob}] — invoer.json + foto_1..4.jpeg + etiket_n.jpeg
 // invoer.json gaat als laatste: de Mac verwerkt een map pas als die er is en alle foto's erbij staan.
-export async function leverIn(rapportnaam, bestanden) {
+export async function leverIn(rapportnaam, bestanden, voortgang = () => {}) {
   if (STAND === 'lokaal') {
     const lijst = [];
     for (const b of bestanden) lijst.push({ naam: b.naam, base64: await naarBase64(b.blob) });
@@ -167,8 +185,17 @@ export async function leverIn(rapportnaam, bestanden) {
     bestaand.delete('invoer.json');
   }
   const volgorde = [...bestanden.filter((b) => b.naam !== 'invoer.json'), ...bestanden.filter((b) => b.naam === 'invoer.json')];
-  for (const b of volgorde) await schrijfBestand(map, b.naam, b.blob, bestaand.get(b.naam));
+  for (const [n, b] of volgorde.entries()) {
+    voortgang(n + 1, volgorde.length, b.naam);
+    await schrijfBestand(map, b.naam, b.blob, bestaand.get(b.naam));
+  }
   const nieuw = new Set(bestanden.map((b) => b.naam));
   for (const [naam, id] of bestaand) if (!nieuw.has(naam)) await drive(`/files/${id}`, { method: 'DELETE' });
+  // na een herhaalpoging kan een bestand dubbel staan: per naam alleen de nieuwste houden
+  const r2 = await drive(`/files?q=${encodeURIComponent(`'${map}' in parents and trashed=false`)}&fields=files(id,name)&orderBy=modifiedTime%20desc&pageSize=100`);
+  const gezien = new Set();
+  for (const f of (await r2.json()).files || []) {
+    if (gezien.has(f.name)) await drive(`/files/${f.id}`, { method: 'DELETE' }); else gezien.add(f.name);
+  }
   return { ok: true, map: `DD-app/brievenbus/${rapportnaam}` };
 }
