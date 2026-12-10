@@ -271,3 +271,13 @@ a { color: var(--oranje-tekst); }
 .toast.zichtbaar { opacity: 1; transform: none; }
 .toast.rood { background: var(--rood); color: #fff; }
 .toast.groen { background: var(--groen); color: #fff; }
+
+/* Toetsing: nagelopen-vinkje en voortgang (0.3.0) */
+.rij.nagelopen .par { color: var(--groen, #2e9d4f); }
+.rij .vink { display: block; font-size: 18px; line-height: 1; margin-bottom: 2px; }
+.voortgang { background: var(--vlak); border-radius: 14px; padding: 12px 14px; margin: 0 0 16px; }
+.voortgang.af { outline: 2px solid var(--groen, #2e9d4f); }
+.voortgang-tekst { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 16px; }
+.voortgang-balk { height: 10px; border-radius: 5px; background: var(--lijn, #8884); overflow: hidden; margin-top: 10px; }
+.voortgang-balk > div { height: 100%; background: var(--groen, #2e9d4f); transition: width .2s; }
+.knop-link { background: none; border: 0; color: var(--oranje, #FF6600); font: inherit; font-weight: 700; min-height: 48px; padding: 0 4px; cursor: pointer; }

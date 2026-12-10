@@ -5,7 +5,7 @@ import * as bron from './bron.js';
 import { verklein } from './fotos.js';
 import { pakket } from './invoer.js';
 
-export const APP_VERSIE = '0.2.1';
+export const APP_VERSIE = '0.3.0';
 const TABS = [['project', 'Project'], ['dak', 'Dak'], ['opbouw', 'Opbouw'], ['toetsing', 'Toetsing'], ['fotos', "Foto's"], ['inleveren', 'Controle']];
 const KEUZES = [['+', '+'], ['NC1', 'NC1'], ['NC2', 'NC2'], ['NVT', 'n.v.t.']];
 const S = { datum: null, stops: [], standaard: null, insp: null, fotos: [null, null, null, null], etiketten: [], tab: 'project', sheet: null, bezig: false, inst: { thema: 'auto' } };
@@ -209,7 +209,9 @@ function werkTellersBij() {
   if (!S.insp) return;
   const n = S.fotos.filter(Boolean).length;
   const afw = S.insp.toetsing.filter(afwijkend).length;
-  const tel = { fotos: `${n}/4`, toetsing: afw ? `${afw}` : '' };
+  const nl = S.insp.toetsing.filter((r) => r.nagelopen).length, tot = S.insp.toetsing.length;
+  const tel = { fotos: `${n}/4`, toetsing: nl === tot ? '✅' : `${nl}/${tot}` };
+  void afw;
   for (const el of document.querySelectorAll('[data-tel]')) el.textContent = tel[el.dataset.tel] || '';
 }
 
@@ -326,8 +328,8 @@ function tabOpbouw() {
 }
 
 function rijKnop(r, i) {
-  return `<button type="button" class="rij" data-actie="rij" data-i="${i}">
-    <span class="par">${r.paragraaf === 'ALG' ? 'Alg.' : '§' + r.paragraaf}</span>
+  return `<button type="button" class="rij${r.nagelopen ? ' nagelopen' : ''}" data-actie="rij" data-i="${i}" aria-label="${r.nagelopen ? 'Nagelopen: ' : ''}${esc(r.onderwerp)}">
+    <span class="par">${r.nagelopen ? '<span class="vink" aria-hidden="true">✅</span>' : ''}${r.paragraaf === 'ALG' ? 'Alg.' : '§' + r.paragraaf}</span>
     <span class="rij-tekst"><span class="rij-titel">${esc(r.onderwerp)}</span><span class="rij-bev">${esc(eersteRegel(r.keuze.startsWith('NC') ? r.nc_omschrijving || 'Omschrijving NC ontbreekt' : r.bevinding)) || '<i>geen tekst</i>'}</span></span>
     <span class="keuze ${keuzeKlasse(r.keuze)}">${keuzeTekst(r.keuze)}</span>
   </button>`;
@@ -337,7 +339,14 @@ function tabToetsing() {
   const t = S.insp.toetsing;
   const afw = t.map((r, i) => [r, i]).filter(([r]) => afwijkend(r));
   const rest = t.map((r, i) => [r, i]).filter(([r]) => !afwijkend(r));
-  return `<p class="uitleg">Alles staat al ingevuld uit ${esc(S.insp.bron)}. Tik alleen op wat vandaag anders is.</p>
+  const klaar = t.filter((r) => r.nagelopen).length;
+  const volgende = t.findIndex((r) => !r.nagelopen);
+  return `<p class="uitleg">Alles staat al ingevuld uit ${esc(S.insp.bron)}. Tik een paragraaf aan, pas aan wat vandaag anders is en tik op <b>Bevestigen ✅</b>.</p>
+    <div class="voortgang${klaar === t.length ? ' af' : ''}" role="status">
+      <div class="voortgang-tekst"><b>${klaar === t.length ? '✅ Alles nagelopen' : `Nagelopen ${klaar} van ${t.length}`}</b>
+      ${volgende >= 0 ? `<button type="button" class="knop-link" data-actie="verder-rij" data-i="${volgende}">Verder bij ${t[volgende].paragraaf === 'ALG' ? 'Alg.' : '§' + t[volgende].paragraaf} →</button>` : ''}</div>
+      <div class="voortgang-balk" aria-hidden="true"><div style="width:${Math.round(klaar / t.length * 100)}%"></div></div>
+    </div>
     ${afw.length ? `<section class="groep"><h2>Afwijkend <small>${afw.length}</small></h2><div class="rijen">${afw.map(([r, i]) => rijKnop(r, i)).join('')}</div></section>` : ''}
     <section class="groep"><h2>${afw.length ? 'Ongewijzigd' : 'Alle paragrafen'} <small>${rest.length}</small></h2><div class="rijen">${rest.map(([r, i]) => rijKnop(r, i)).join('')}</div></section>`;
 }
@@ -363,7 +372,7 @@ function toonSheet(i) {
       <div class="veld"><label for="v-bev">Bevinding</label>
         <textarea id="v-bev" data-pad="toetsing.${i}.bevinding" rows="5">${esc(r.bevinding)}</textarea></div>
       ${zinnen.length ? `<div class="zinnen"><p class="hint">Vaste teksten — tik om over te nemen</p>${zinnen.slice(0, 6).map((z, n) => `<button type="button" class="zin" data-actie="zin" data-n="${n}">${esc(z)}</button>`).join('')}</div>` : ''}
-      <button type="button" class="knop-hoofd" data-actie="sheet-dicht">Klaar</button>
+      <button type="button" class="knop-hoofd" data-actie="sheet-bevestig">Bevestigen ✅</button>
     </div>`;
   document.body.classList.add('sheet-open');
 }
@@ -613,8 +622,9 @@ document.addEventListener('click', async (e) => {
     case 'grond-erbij': ins.grondslag.push(''); bewaar(); herteken();
       document.querySelector(`[data-pad="grondslag.${ins.grondslag.length - 1}"]`)?.focus(); break;
     case 'grond-weg': ins.grondslag.splice(i, 1); bewaar(); herteken(); break;
-    case 'rij': toonSheet(i); break;
+    case 'rij': case 'verder-rij': toonSheet(i); break;
     case 'sheet-dicht': sluitSheet(); break;
+    case 'sheet-bevestig': ins.toetsing[S.sheet].nagelopen = true; ins.gewijzigd = Date.now(); bewaarNu(); sluitSheet(); break;
     case 'keuze': kiesKeuze(k.dataset.k); break;
     case 'zin': {
       const r = ins.toetsing[S.sheet], s = stdPar(r.paragraaf);
