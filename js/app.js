@@ -5,10 +5,10 @@ import * as bron from './bron.js';
 import { verklein } from './fotos.js';
 import { pakket } from './invoer.js';
 
-export const APP_VERSIE = '0.3.2';
+export const APP_VERSIE = '0.4.1';
 const TABS = [['project', 'Project'], ['dak', 'Dak'], ['opbouw', 'Opbouw'], ['toetsing', 'Toetsing'], ['fotos', "Foto's"], ['inleveren', 'Controle']];
 const KEUZES = [['+', '+'], ['NC1', 'NC1'], ['NC2', 'NC2'], ['NVT', 'n.v.t.']];
-const S = { datum: null, stops: [], standaard: null, insp: null, fotos: [null, null, null, null], etiketten: [], tab: 'project', sheet: null, bezig: false, inst: { thema: 'auto' } };
+const S = { datum: null, stops: [], standaard: null, insp: null, fotos: [null, null, null, null], etiketten: [], parFotos: {}, tab: 'project', sheet: null, bezig: false, inst: { thema: 'auto' } };
 const app = document.getElementById('app');
 
 // ---------- hulpjes ----------
@@ -54,6 +54,7 @@ async function bewaarNu() {
 async function bewaarFotos() {
   await db.schrijf('fotos', S.insp.id, S.fotos.map((f) => (f ? { blob: f.blob, naam: f.naam } : null)));
   await db.schrijf('fotos', S.insp.id + '/etiket', S.etiketten.map((f) => ({ blob: f.blob, naam: f.naam, laag: f.laag })));
+  await db.schrijf('fotos', S.insp.id + '/par', Object.fromEntries(Object.entries(S.parFotos).map(([p, l]) => [p, l.map((f) => ({ blob: f.blob, naam: f.naam }))])));
   const b = document.getElementById('bewaard');
   if (b) { b.textContent = 'Bewaard ✓'; b.classList.add('ok'); }
 }
@@ -182,6 +183,9 @@ async function laadInspectie(id) {
   S.fotos = f.map((x) => (x ? { ...x, url: URL.createObjectURL(x.blob) } : null));
   S.etiketten.forEach((x) => URL.revokeObjectURL(x.url));
   S.etiketten = ((await db.lees('fotos', id + '/etiket')) || []).map((x) => ({ ...x, url: URL.createObjectURL(x.blob) }));
+  Object.values(S.parFotos).flat().forEach((x) => URL.revokeObjectURL(x.url));
+  const pf = (await db.lees('fotos', id + '/par')) || {};
+  S.parFotos = Object.fromEntries(Object.entries(pf).map(([p, l]) => [p, l.map((x) => ({ ...x, url: URL.createObjectURL(x.blob) }))]));
   hervatInleveren();
   return insp;
 }
@@ -339,6 +343,7 @@ function rijKnop(r, i) {
   return `<button type="button" class="rij${r.nagelopen ? ' nagelopen' : ''}" data-actie="rij" data-i="${i}" aria-label="${r.nagelopen ? 'Nagelopen: ' : ''}${esc(r.onderwerp)}">
     <span class="par">${r.nagelopen ? '<span class="vink" aria-hidden="true">✅</span>' : ''}${r.paragraaf === 'ALG' ? 'Alg.' : '§' + r.paragraaf}</span>
     <span class="rij-tekst"><span class="rij-titel">${esc(r.onderwerp)}</span><span class="rij-bev">${esc(eersteRegel(r.keuze.startsWith('NC') ? r.nc_omschrijving || 'Omschrijving NC ontbreekt' : r.bevinding)) || '<i>geen tekst</i>'}</span></span>
+    ${(S.parFotos[r.paragraaf] || []).length ? `<span class="rij-foto" aria-label="${S.parFotos[r.paragraaf].length} foto">📷${S.parFotos[r.paragraaf].length}</span>` : ''}
     <span class="keuze ${keuzeKlasse(r.keuze)}">${keuzeTekst(r.keuze)}</span>
   </button>`;
 }
@@ -379,10 +384,32 @@ function toonSheet(i) {
         <textarea id="v-nc" data-pad="toetsing.${i}.nc_omschrijving" rows="3" placeholder="Wat wijkt af van de BRL?">${esc(r.nc_omschrijving)}</textarea></div>` : ''}
       <div class="veld"><label for="v-bev">Bevinding</label>
         <textarea id="v-bev" data-pad="toetsing.${i}.bevinding" rows="5">${esc(r.bevinding)}</textarea></div>
+      ${parFotoBlok(r.paragraaf)}
       ${zinnen.length ? `<div class="zinnen"><p class="hint">Vaste teksten — tik om over te nemen</p>${zinnen.slice(0, 6).map((z, n) => `<button type="button" class="zin" data-actie="zin" data-n="${n}">${esc(z)}</button>`).join('')}</div>` : ''}
       <button type="button" class="knop-hoofd" data-actie="sheet-bevestig">Bevestigen ✅</button>
     </div>`;
   document.body.classList.add('sheet-open');
+}
+// foto's bij een bevinding (in de kolom Bevindingen van de toetsingstabel), max 2 per paragraaf
+const MAX_PAR_FOTO = 2;
+function parFotoBlok(par) {
+  const l = S.parFotos[par] || [];
+  return `<div class="veld par-fotos"><label>Foto bij bevinding <small>(max ${MAX_PAR_FOTO}, komt in het rapport onder de bevinding)</small></label>
+    <div class="par-foto-rij">${l.map((f, n) => `<figure class="par-foto"><img src="${f.url}" alt="Foto ${n + 1} bij bevinding">
+      <button type="button" class="icoonknop klein weg" data-actie="par-foto-weg" data-n="${n}" aria-label="Foto ${n + 1} bij bevinding verwijderen">✕</button></figure>`).join('')}</div>
+    ${l.length < MAX_PAR_FOTO ? `<button type="button" class="knop-tweede" data-actie="par-foto-kies">📷 Foto bij bevinding</button>
+    <input type="file" id="par-foto-invoer" accept="image/*" ${MAX_PAR_FOTO - l.length > 1 ? 'multiple' : ''} hidden>` : ''}</div>`;
+}
+async function parFotosGekozen(bestanden) {
+  const par = S.insp.toetsing[S.sheet].paragraaf;
+  const l = S.parFotos[par] || (S.parFotos[par] = []);
+  const ruimte = MAX_PAR_FOTO - l.length;
+  if (bestanden.length > ruimte) toast(`Er past nog ${ruimte} foto bij deze bevinding`, 'oranje');
+  for (const b of [...bestanden].slice(0, ruimte)) {
+    try { const f = await verklein(b); l.push({ ...f, url: URL.createObjectURL(f.blob) }); } catch { toast(`Foto ${b.name} kan niet gelezen worden`, 'rood'); }
+  }
+  await bewaarFotos();
+  toonSheet(S.sheet);
 }
 function sluitSheet() {
   S.sheet = null;
@@ -513,7 +540,7 @@ async function inleveren() {
   }
   S.bezig = true; herteken();
   try {
-    const uit = await bron.leverIn(S.insp.id, pakket(S.insp, S.fotos, APP_VERSIE, S.etiketten), (n, tot) => {
+    const uit = await bron.leverIn(S.insp.id, pakket(S.insp, S.fotos, APP_VERSIE, S.etiketten, S.parFotos), (n, tot) => {
       S.bezigTekst = `Versturen ${n} van ${tot}… app open houden`;
       const k = document.getElementById('hoofdknop'); if (k) k.textContent = S.bezigTekst;
     });
@@ -525,9 +552,12 @@ async function inleveren() {
     toast('Ingeleverd ✓', 'groen');
   } catch (e) {
     if (e instanceof bron.InlogNodig) toast('Eerst opnieuw inloggen bij Google (Instellingen of Vandaag). Alles blijft bewaard.', 'rood');
-    else {
+    else if (e instanceof bron.NetwerkFout || e instanceof TypeError) {
       S.insp.inleveren_hervatten = true; await bewaarNu();
       toast('Versturen onderbroken (' + e.message + '). De app probeert het vanzelf opnieuw zodra je hier terug bent of weer bereik hebt.', 'rood');
+    } else {
+      delete S.insp.inleveren_hervatten; await bewaarNu();
+      toast('Inleveren lukt niet: ' + e.message + '. Alles blijft bewaard.', 'rood');
     }
   } finally {
     S.bezig = false; S.bezigTekst = ''; herteken();
@@ -596,6 +626,9 @@ document.addEventListener('change', async (e) => {
     e.target.value = '';
     await bewaarFotos();
     herteken();
+  } else if (e.target.id === 'par-foto-invoer') {
+    const f = [...e.target.files]; e.target.value = '';
+    if (f.length && S.sheet !== null) await parFotosGekozen(f);
   } else if (e.target.id === 'foto-invoer') {
     const f = e.target.files;
     await fotosGekozen(f, fotoStart ?? 0);
@@ -639,6 +672,13 @@ document.addEventListener('click', async (e) => {
     case 'grond-weg': ins.grondslag.splice(i, 1); bewaar(); herteken(); break;
     case 'rij': case 'verder-rij': toonSheet(i); break;
     case 'sheet-dicht': sluitSheet(); break;
+    case 'par-foto-kies': document.getElementById('par-foto-invoer')?.click(); break;
+    case 'par-foto-weg': {
+      const par = ins.toetsing[S.sheet].paragraaf, l = S.parFotos[par] || [];
+      const [weg] = l.splice(Number(k.dataset.n), 1); if (weg) URL.revokeObjectURL(weg.url);
+      if (!l.length) delete S.parFotos[par];
+      await bewaarFotos(); toonSheet(S.sheet); break;
+    }
     case 'sheet-bevestig': ins.toetsing[S.sheet].nagelopen = true; ins.gewijzigd = Date.now(); bewaarNu(); sluitSheet(); break;
     case 'keuze': kiesKeuze(k.dataset.k); break;
     case 'zin': {

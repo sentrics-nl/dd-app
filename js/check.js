@@ -58,6 +58,9 @@ export function snelleCheck(insp) {
   const lagen = (insp.dakopbouw || []).filter((l) => !leeg(l.laag) || !leeg(l.product));
   if (!lagen.length) rood('R15', 'opbouw', 'ontbreekt: dakopbouw');
   lagen.forEach((l, i) => { if (leeg(l.laag) || leeg(l.product)) rood('R15', 'opbouw', `dakopbouw laag ${i + 1}: laag of product leeg`); });
+  // volgorde: in elk echt rapport staat de toplaag (BF) bovenaan
+  const bf = lagen.findIndex((l) => /^BF/i.test(String(l.laag).trim()));
+  if (bf > 0) oranje('R15', 'opbouw', `dakopbouw staat omgekeerd? Toplaag BF is laag ${bf + 1}; in het rapport hoort BF bovenaan (van boven naar beneden)`);
 
   // R09 foto's: precies 4
   const n = (insp.fotos || []).filter(Boolean).length;

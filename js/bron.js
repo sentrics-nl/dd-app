@@ -78,6 +78,8 @@ const MAP = 'application/vnd.google-apps.folder';
 // Eén verzoek met tijdslimiet. Een iPhone zet de pagina stil als je even een andere app opent;
 // zonder limiet wacht de app daarna eindeloos. Netwerkfouten en 5xx/429: tot 3 pogingen.
 const pauze = (ms) => new Promise((r) => setTimeout(r, ms));
+// verbinding weg of geen antwoord: de app mag het later vanzelf opnieuw proberen
+export class NetwerkFout extends Error {}
 async function haal(url, opties, limietMs) {
   for (let poging = 1; ; poging++) {
     const ac = new AbortController();
@@ -87,7 +89,7 @@ async function haal(url, opties, limietMs) {
       if ((r.status >= 500 || r.status === 429) && poging < 3) { await pauze(1500 * poging); continue; }
       return r;
     } catch (e) {
-      if (poging >= 3) throw new Error(ac.signal.aborted ? 'geen antwoord van Google Drive (verbinding of app op de achtergrond)' : 'geen verbinding');
+      if (poging >= 3) throw new NetwerkFout(ac.signal.aborted ? 'geen antwoord van Google Drive (verbinding of app op de achtergrond)' : 'geen verbinding');
       await pauze(1500 * poging);
     } finally { clearTimeout(t); }
   }
