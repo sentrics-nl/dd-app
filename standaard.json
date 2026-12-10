@@ -1,0 +1,524 @@
+{
+ "versie": "1.0",
+ "bron": {
+  "rapporten": 192,
+  "klanten": 28,
+  "van": "2025-03-21",
+  "tot": "2026-07-10",
+  "afgeleid_op": "2026-12-10",
+  "methode": "per paragraaf meest voorkomende keuze; teksten alleen als ze bij >= 2 klanten letterlijk voorkomen"
+ },
+ "paragrafen": [
+  {
+   "paragraaf": "ALG",
+   "onderwerp": "Dakbedekkingsconstructie conform BRL 4702",
+   "standaard": "+",
+   "telling": {
+    "+": 190,
+    "NC2": 1
+   },
+   "tekst_plus": "Voor zover visueel waarneembaar is, zijn er geen afwijkingen geconstateerd ten opzichte van de eisen in de BRL.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Voor zover visueel waarneembaar is, zijn er geen afwijkingen geconstateerd ten opzichte van de eisen in de BRL."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "2.1",
+   "onderwerp": "Daktoegang",
+   "standaard": "+",
+   "telling": {
+    "+": 188,
+    "NVT": 3
+   },
+   "tekst_plus": "Binnen door gebouw via een dakluik.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Binnen door gebouw via een dakluik.",
+    "Steiger: in goede staat, stabiel, geborgd en goed opgesteld.",
+    "Ladder 1 m¹ boven overstaphoogte.\nDeze is ook geborgd.",
+    "Trappentoren: in goede staat, stabiel, geborgd en goed opgesteld.",
+    "Trappentoren: in goede staat, stabiel, geborgd en goed opgesteld.\nBinnen door gebouw via een dakluik."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "2.2",
+   "onderwerp": "Verticaal transport materiaal, materieel",
+   "standaard": "+",
+   "telling": {
+    "+": 168,
+    "NVT": 19,
+    "NC2": 1
+   },
+   "tekst_plus": "Verticaal transport vindt veilig plaats.",
+   "tekst_nvt": "Op moment van dakinspectie niet kunnen beoordelen.",
+   "keuzezinnen_plus": [
+    "Verticaal transport vindt veilig plaats.",
+    "Gedaan met behulp van autokraan/ ladderlift.",
+    "Gedaan met behulp van autokraan/ ladderlift.\nVerticaal transport vindt veilig plaats.",
+    "Gedaan met behulp van autokraan",
+    "Gedaan met behulp van autokraan."
+   ],
+   "keuzezinnen_nvt": [
+    "Op moment van dakinspectie niet kunnen beoordelen.",
+    "Op moment van inspectie niet kunnen beoordelen.",
+    "Op het moment van de dakinspectie niet kunnen beoordelen."
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "2.3",
+   "onderwerp": "Valbeveiliging",
+   "standaard": "+",
+   "telling": {
+    "+": 165,
+    "NC1": 5,
+    "NVT": 17
+   },
+   "tekst_plus": "Uitvoering (tijdelijke) dakrandbeveiliging degelijk opgesteld o.a. minimaal 1m hoog, tussenleuning op maximaal 47 cm, hoeken voorzien van degelijke koppeling en indien van toepassing is ballast correct aangebracht.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Uitvoering (tijdelijke) dakrandbeveiliging degelijk opgesteld o.a. minimaal 1m hoog, tussenleuning op maximaal 47 cm, hoeken voorzien van degelijke koppeling en indien van toepassing is ballast correct aangebracht.",
+    "Dakrand is beveiligd met tijdelijke dakrandbeveiliging. Deze is correct opgesteld.",
+    "Uitvoering (tijdelijke) dakrandbeveiliging degelijk opgesteld o.a. minimaal 1m hoog, tussenleuning op maximaal 47 cm, hoeken voorzien van degelijke koppeling.",
+    "Dakrand is beveiligd met tijdelijke dakrandbeveiliging. Deze is correct opgesteld.\nUitvoering (tijdelijke) dakrandbeveiliging degelijk opgesteld o.a. minimaal 1m hoog, tussenleuning op maximaal 47 cm, hoeken voorzien van degelijke koppeling en indien van toepassing is ballast correct aangebracht.",
+    "Dakrandbeveiliging was tijdens de inspectie niet vereist. Het dakvlak was volledig rondom voorzien van steigerwerk, waardoor een collectieve valbeveiliging aanwezig was. Hierdoor kon veilig worden gewerkt en was aanvullende dakrandbeveiliging niet noodzakelijk."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": [
+    "Tijdens de audit is vastgesteld dat de uitvoering van de (tijdelijke) dakrandbeveiliging niet deugdelijk is. De opstelling voldoet niet aan de gestelde eisen, waaronder een minimale hoogte van 1,0 m, een tussenleuning op maximaal 47 cm, deugdelijk gekoppelde hoeken en – indien van toepassing – correct aangebrachte ballast."
+   ]
+  },
+  {
+   "paragraaf": "3.1",
+   "onderwerp": "Brandveilig werken conform NEN 6050",
+   "standaard": "+",
+   "telling": {
+    "+": 183,
+    "NC2": 4,
+    "NVT": 1
+   },
+   "tekst_plus": "Er werd gebruik gemaakt van open vuur.\nGeen brandgevaarlijke ondergrond.\nDe werkzaamheden worden uitgevoerd rekening houdend met NEN 6050.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Er werd gebruik gemaakt van open vuur.\nGeen brandgevaarlijke ondergrond.\nDe werkzaamheden worden uitgevoerd rekening houdend met NEN 6050.",
+    "Er werd geföhnd.\nGeen brandgevaarlijke ondergrond.\nDe werkzaamheden worden uitgevoerd rekening houdend met NEN 6050.",
+    "Er werd gebruik gemaakt van open vuur.\nDe werkzaamheden worden uitgevoerd rekening houdend met NEN 6050.",
+    "Er werd gebruik gemaakt van open vuur.\nDe juiste maatregelen (zelfklevende 1e laag) bij brandgevaarlijke ondergronden en aansluitingen zijn genomen.\nGeen brandgevaarlijke ondergrond.\nDe werkzaamheden worden uitgevoerd rekening houdend met NEN 6050.",
+    "Er werd gebruik gemaakt van open vuur.\nDe juiste maatregelen (zelfklevende 1e laag) bij brandgevaarlijke ondergronden en aansluitingen zijn genomen.\nDe werkzaamheden worden uitgevoerd rekening houdend met NEN 6050."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "3.2",
+   "onderwerp": "Brandblussers",
+   "standaard": "+",
+   "telling": {
+    "+": 175,
+    "NC2": 13,
+    "NVT": 2,
+    "NC1": 1
+   },
+   "tekst_plus": "Men maakt gebruik van branden (open vuur)\nEr zijn ten minste twee goedgekeurde, verzegelde poederblussers (klasse ABC) van 12 kg op de werkplek aanwezig.\nDe blussers zijn goed zichtbaar en goed en snel bereikbaar.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Men maakt gebruik van branden (open vuur)\nEr zijn ten minste twee goedgekeurde, verzegelde poederblussers (klasse ABC) van 12 kg op de werkplek aanwezig.\nDe blussers zijn goed zichtbaar en goed en snel bereikbaar.",
+    "Men maakt gebruik van branden (open vuur).\nEr zijn ten minste twee goedgekeurde, verzegelde poederblussers (klasse ABC) van 12 kg op de werkplek aanwezig.\nDe blussers zijn goed zichtbaar en goed en snel bereikbaar.",
+    "Men maakt gebruik van branden (open vuur) en/ of föhnen.\nEr zijn ten minste twee goedgekeurde, verzegelde poederblussers (klasse ABC) van 12 kg op de werkplek aanwezig.\nDe blussers zijn goed zichtbaar en goed en snel bereikbaar.",
+    "Men maakt gebruik van föhnen.\nEr zijn ten minste twee goedgekeurde, verzegelde poederblussers (klasse ABC) van 12 kg op de werkplek aanwezig.\nDe blussers zijn goed zichtbaar en goed en snel bereikbaar.",
+    "Er zijn ten minste twee goedgekeurde, verzegelde poederblussers (klasse ABC) van 12 kg op de werkplek aanwezig.\nDe blussers zijn goed zichtbaar en goed en snel bereikbaar."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "3.3",
+   "onderwerp": "Gasslangen, -koppeling",
+   "standaard": "+",
+   "telling": {
+    "NVT": 26,
+    "+": 161
+   },
+   "tekst_plus": "In goede staat, geen zichtbare gebreken als (haar)scheuren en/of barsten te zien en de hulpstukken zijn degelijk bevestigd.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "In goede staat, geen zichtbare gebreken als (haar)scheuren en/of barsten te zien en de hulpstukken zijn degelijk bevestigd.",
+    "Niet van toepassing."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing."
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "3.4",
+   "onderwerp": "Bitumenketel",
+   "standaard": "NVT",
+   "telling": {
+    "NVT": 179,
+    "+": 12
+   },
+   "tekst_plus": "Niet van toepassing.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Niet van toepassing.",
+    "Bij de ketel zijn 2 stuks 12 kg ABC-brandblussers aanwezig.\nDe metalen lekbak heeft voldoende inhoud (groter of gelijk bitumenketel).\nDe gasfles staat minimaal 3 m¹ afstand ketel.\nDe bitumenketel staat op het midden van het dak, op onbrandbare ondergrond, minimaal 3 m¹ van de dakrand, minimaal 5m¹ van opgaand gevelwerk.\nEr is echter geen thermostaat/-temperatuurbegrenzer toegepast."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing."
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "4.1",
+   "onderwerp": "Werkinstructie",
+   "standaard": "+",
+   "telling": {
+    "+": 179,
+    "NC2": 10
+   },
+   "tekst_plus": "De werkinstructie is aanwezig en is bekend bij de vaklieden.\nDe uitvoering is op het moment van de audit conform werkinstructie.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "De werkinstructie is aanwezig en is bekend bij de vaklieden.\nDe uitvoering is op het moment van de audit conform werkinstructie.",
+    "De werkinstructie is aanwezig en is bekend bij de vaklieden.\nDe uitvoering is op het moment van de audit conform werkinstructie.\nDigitaal",
+    "De werkinstructie is aanwezig en is bekend bij de vaklieden.\nDe uitvoering is op het moment van de audit conform werkinstructie.\n(Digitaal)",
+    "De werkinstructie is aanwezig en is bekend bij de vaklieden.\nDe uitvoering is op het moment van de audit conform werkinstructie.\nDigitaal aanwezig.",
+    "De werkinstructie is aanwezig en is bekend bij de vaklieden."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": [
+    "Op locatie is de werkinstructie niet aanwezig, daardoor is niet te beoordelen of er volgens werkinstructie gewerkt wordt."
+   ]
+  },
+  {
+   "paragraaf": "4.2",
+   "onderwerp": "Materiaal/materieel",
+   "standaard": "+",
+   "telling": {
+    "+": 190
+   },
+   "tekst_plus": "De dakmaterialen worden ordelijk en weerbestendig opgeslagen.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "De dakmaterialen worden ordelijk en weerbestendig opgeslagen.",
+    "De dakmaterialen worden ordelijk opgeslagen."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "5.1",
+   "onderwerp": "Ondergrond (onderconstructie of bestaande dakbedekking)",
+   "standaard": "+",
+   "telling": {
+    "+": 184,
+    "NVT": 4,
+    "NC2": 1
+   },
+   "tekst_plus": "De ondergrond is voldoende vlak, gaaf, droog en schoon in relatie tot het maken van de dakopbouw.\nDe ondergrond is vrij van uitstekels, (elektra)leidingen en oneffenheden.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "De ondergrond is voldoende vlak, gaaf, droog en schoon in relatie tot het maken van de dakopbouw.\nDe ondergrond is vrij van uitstekels, (elektra)leidingen en oneffenheden.",
+    "De ondergrond is voldoende vlak, gaaf, droog en schoon in relatie tot het maken van de dakopbouw.\nDe ondergrond is vrij van uitstekels, (elektra)leidingen en oneffenheden.\nGebreken in bestaande dakbedekking worden gerepareerd. (Bijv. blazen in bitumen.)",
+    "De ondergrond is voldoende vlak, gaaf, droog en schoon in relatie tot het maken van de dakopbouw.",
+    "De ondergrond is voldoende vlak, gaaf, droog en schoon in relatie tot het maken van de dakopbouw.\nDe ondergrond is vrij van uitstekels, (elektra)leidingen en oneffenheden.\nEr is sprake van de juiste voorbehandeling.",
+    "De ondergrond is voldoende vlak, gaaf, droog en schoon in relatie tot het maken van de dakopbouw.\nDe ondergrond is vrij van uitstekels, (elektra)leidingen en oneffenheden.\nGebreken in bestaande dakbedekking worden gerepareerd. (Bijv. blazen in bitumen.)\nVoorsmeren is noodzakelijk en men voert dit ook uit.\nEr is sprake van de juiste voorbehandeling."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "5.2",
+   "onderwerp": "Dampremmende laag",
+   "standaard": "NVT",
+   "telling": {
+    "NVT": 104,
+    "+": 84
+   },
+   "tekst_plus": "Langs- en dwarsnaden worden getaped.\nBij aansluitingen opstanden wordt de dampremmende laag tot ca. 50 mm boven thermische isolatie aangebracht.\nProduct, aansluitingen en overlappen worden wel luchtstromingsdicht aangebracht.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Langs- en dwarsnaden worden getaped.\nBij aansluitingen opstanden wordt de dampremmende laag tot ca. 50 mm boven thermische isolatie aangebracht.\nProduct, aansluitingen en overlappen worden wel luchtstromingsdicht aangebracht.",
+    "Langs- en dwarsnaden worden getaped.\nBij aansluitingen opstanden wordt de dampremmende laag tot ca. 50 mm boven thermische isolatie aangebracht.\nProduct, aansluitingen en overlappen worden luchtstromingsdicht aangebracht.",
+    "Langs- en dwarsnaden worden getaped.\nBij aansluitingen opstanden wordt de dampremmende laag tot ca. 50 mm boven thermische isolatie aangebracht.",
+    "Niet van toepassing.\nBestaande dakbedekking",
+    "Langs- en dwarsnaden worden gebrand.\nBij aansluitingen opstanden wordt de dampremmende laag tot ca. 50 mm boven thermische isolatie aangebracht.\nProduct, aansluitingen en overlappen worden wel luchtstromingsdicht aangebracht."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing.",
+    "Niet van toepassing.\nBestaande dakbedekking",
+    "Niet van toepassing.\nBestaande dakbedekking."
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "5.3",
+   "onderwerp": "Thermische isolatie",
+   "standaard": "+",
+   "telling": {
+    "NVT": 42,
+    "+": 144,
+    "NC2": 2
+   },
+   "tekst_plus": "Isolatie wordt wel verwerkt conform Vakrichtlijn of KOMO attest-met-productcertificaat (CTG-485). Men maakt gebruik van hulpbevestigers.",
+   "tekst_nvt": "Niet van toepassing",
+   "keuzezinnen_plus": [
+    "Isolatie wordt wel verwerkt conform Vakrichtlijn of KOMO attest-met-productcertificaat (CTG-485). Men maakt gebruik van hulpbevestigers.",
+    "De isolatie voldoet aan de eisen van BRL 1309, BRL 4710 of BRL 4713.\nDe isolatie is voorzien van KOMO-merk en certificaatnummer (CTG-485).",
+    "De isolatie voldoet aan de eisen van BRL 1309, BRL 4710 of BRL 4713.\nDe isolatie is voorzien van KOMO-merk en certificaatnummer (K53766).",
+    "De isolatie voldoet aan de eisen van BRL 1309, BRL 4710 of BRL 4713.\nDe isolatie is voorzien van KOMO-merk en certificaatnummer (CTG-077).",
+    "Isolatie wordt wel verwerkt conform Vakrichtlijn of KOMO attest-met-productcertificaat (CTG-077). Men maakt gebruik van hulpbevestigers."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing",
+    "Niet van toepassing\nOverlagen",
+    "Niet van toepassing\nOverlagen."
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "5.4",
+   "onderwerp": "Dakbedekkingsysteem",
+   "standaard": "+",
+   "telling": {
+    "+": 185,
+    "NVT": 3,
+    "NC2": 1
+   },
+   "tekst_plus": "Het dakbedekkingssysteem voldoet aan de eisen van BRL 1511.\nDakbedekking wordt verwerkt conform de Vakrichtlijn of KOMO attest met-productcertificaat (CTG-707).",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Het dakbedekkingssysteem voldoet aan de eisen van BRL 1511.\nDakbedekking wordt verwerkt conform de Vakrichtlijn of KOMO attest met-productcertificaat (CTG-707).",
+    "Het dakbedekkingssysteem voldoet aan de eisen van BRL 1511.\nDakbedekking wordt verwerkt conform de Vakrichtlijn of KOMO attest met-productcertificaat (K22103).",
+    "Het dakbedekkingssysteem voldoet aan de eisen van BRL 1511.\nDakbedekking wordt verwerkt conform de Vakrichtlijn of KOMO attest met-productcertificaat (CTG-498).",
+    "Het dakbedekkingssysteem voldoet aan de eisen van BRL 1511.\nDakbedekking wordt verwerkt conform de Vakrichtlijn of KOMO attest met-productcertificaat (K22103).\nDe dakbedekking wordt afwaterend gelegd.",
+    "Het dakbedekkingssysteem voldoet aan de eisen van BRL 1511.\nDakbedekking wordt verwerkt conform de Vakrichtlijn of KOMO attest met-productcertificaat (CTG-441)."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "6.1",
+   "onderwerp": "Dakranden",
+   "standaard": "+",
+   "telling": {
+    "+": 181,
+    "NVT": 8,
+    "NC2": 1,
+    "NC1": 1
+   },
+   "tekst_plus": "Bij de in uitvoering zijnde werkzaamheden zijn geen afwijkingen geconstateerd ten opzichte van de Vakrichtlijn.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Bij de in uitvoering zijnde werkzaamheden zijn geen afwijkingen geconstateerd ten opzichte van de Vakrichtlijn."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "6.2",
+   "onderwerp": "Opgaand werk",
+   "standaard": "+",
+   "telling": {
+    "NVT": 50,
+    "+": 140
+   },
+   "tekst_plus": "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+   "tekst_nvt": "Niet van toepassing",
+   "keuzezinnen_plus": [
+    "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+    "Niet van toepassing"
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing"
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "6.3",
+   "onderwerp": "Hemelwaterafvoeren",
+   "standaard": "+",
+   "telling": {
+    "+": 179,
+    "NVT": 7,
+    "NC2": 2
+   },
+   "tekst_plus": "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+   "tekst_nvt": "Niet van toepassing\nDakgoot.",
+   "keuzezinnen_plus": [
+    "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+    "De werkzaamheden worden uitgevoerd conform Werkinstructie."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing\nDakgoot."
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "6.4",
+   "onderwerp": "Dilataties",
+   "standaard": "NVT",
+   "telling": {
+    "+": 42,
+    "NVT": 148
+   },
+   "tekst_plus": "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+   "tekst_nvt": "Niet van toepassing",
+   "keuzezinnen_plus": [
+    "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+    "Niet van toepassing"
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing"
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "6.5",
+   "onderwerp": "Dakaccessoires:, Dakdoorvoeren, Lichtkoepels, -straten, Lbk-units,, Overige",
+   "standaard": "NVT",
+   "telling": {
+    "NVT": 129,
+    "+": 57
+   },
+   "tekst_plus": "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+   "tekst_nvt": "Niet van toepassing",
+   "keuzezinnen_plus": [
+    "De werkzaamheden worden uitgevoerd conform Vakrichtlijn."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing"
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "6.6",
+   "onderwerp": "Kimfixatie",
+   "standaard": "+",
+   "telling": {
+    "+": 153,
+    "NVT": 36
+   },
+   "tekst_plus": "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+   "tekst_nvt": "Niet van toepassing",
+   "keuzezinnen_plus": [
+    "De werkzaamheden worden uitgevoerd conform Vakrichtlijn.",
+    "De werkzaamheden worden uitgevoerd conform werkinstructie.",
+    "De werkzaamheden worden uitgevoerd conform Werkinstructie.",
+    "De werkzaamheden worden uitgevoerd conform werkinstructies.",
+    "De werkzaamheden worden uitgevoerd conform werkomschrijving."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing"
+   ],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "7.1",
+   "onderwerp": "Waterdichtheid algemeen",
+   "standaard": "+",
+   "telling": {
+    "+": 185,
+    "NVT": 3
+   },
+   "tekst_plus": "Voor zover te beoordelen, zag een en ander er netjes en vertrouwenwekkend uit.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Voor zover te beoordelen, zag een en ander er netjes en vertrouwenwekkend uit."
+   ],
+   "keuzezinnen_nvt": [],
+   "keuzezinnen_nc": []
+  },
+  {
+   "paragraaf": "8.1",
+   "onderwerp": "Wordt het gevoerd overeenkomstig windbelastingsberekening op basis Eurocode 1: Belastingen op constructies – Deel 1-4: Algemene belastingen _ Windbelasting NEN-EN 1991-1-4 + NB (+ NEN 6707 en NPR 6708)?",
+   "standaard": "+",
+   "telling": {
+    "+": 140,
+    "NVT": 27,
+    "NC2": 19
+   },
+   "tekst_plus": "Het werk werd uitgevoerd overeenkomstig windbelastingsberekening.\nHet aantal en het soort bevestigers in de verschillende zones worden toegepast, zoals is opgenomen in het werkdossier op het project (windlastberekening, en/of werkomschrijving, werk- of parkerplan).",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Het werk werd uitgevoerd overeenkomstig windbelastingsberekening.\nHet aantal en het soort bevestigers in de verschillende zones worden toegepast, zoals is opgenomen in het werkdossier op het project (windlastberekening, en/of werkomschrijving, werk- of parkerplan).",
+    "Het werk werd uitgevoerd overeenkomstig windbelastingsberekening.\nHet aantal en het soort bevestigers in de verschillende zones worden toegepast, zoals is opgenomen in het werkdossier op het project (windlastberekening, en/of werkomschrijving, werk- of parkerplan).\nLet op: bevestigers per m2 vermelden!",
+    "Het werk werd uitgevoerd overeenkomstig windbelastingsberekening.",
+    "De werkzaamheden worden uitgevoerd conform het aanwezige werkinstructie.",
+    "Het werk werd uitgevoerd overeenkomstig werkbeschrijving."
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing."
+   ],
+   "keuzezinnen_nc": [
+    "Men kon geen windbelastingsberekening tonen."
+   ]
+  },
+  {
+   "paragraaf": "8.2",
+   "onderwerp": "Worden het aantal en het soort bevestigers in de verschillende zones toegepast?, Dimensionering van ballastlagen? Correcte verkleving? E.e.a. zoals is opgenomen in het werkdossier (windlastberekening, en/of werkomschrijving, werk- of parkerplan).",
+   "standaard": "+",
+   "telling": {
+    "NVT": 84,
+    "+": 94,
+    "NC2": 6
+   },
+   "tekst_plus": "Conform werkbeschrijving.",
+   "tekst_nvt": "Niet van toepassing.",
+   "keuzezinnen_plus": [
+    "Conform werkbeschrijving.",
+    "conform werkbeschrijving.",
+    "conform werkbeschrijving",
+    "Men gebruikte 5 bevestigers per m2.\nOf dat conform werkbeschrijving is kon niet worden vastgesteld.",
+    "Conform werkbeschrijving"
+   ],
+   "keuzezinnen_nvt": [
+    "Niet van toepassing.",
+    "Op moment van dakinspectie niet kunnen beoordelen."
+   ],
+   "keuzezinnen_nc": []
+  }
+ ],
+ "keuzelijsten": {
+  "soort_project": [
+   "Renovatie",
+   "Nieuwbouw"
+  ],
+  "aard_project": [
+   "Isoleren en dakbedekking",
+   "Overlagen",
+   "Bij isoleren nieuwe dakbedekking",
+   "Bij isoleren en nieuwe dakbedekking",
+   "Bij isoleren",
+   "Isoleren nieuwe dakbedekking",
+   "Isoleren dakbedekking",
+   "Isolatie en dakbedekking",
+   "Nieuwe dakbedekking",
+   "Isoleren en nieuwe dakbedekking"
+  ],
+  "dakvorm": [
+   "Plat",
+   "Licht hellend"
+  ],
+  "onderaannemer": [
+   "Nee",
+   "Ja"
+  ],
+  "laag": [
+   "L",
+   "BF",
+   "N",
+   "ZK",
+   "F",
+   "N/F",
+   "GEG",
+   "GF"
+  ]
+ }
+}

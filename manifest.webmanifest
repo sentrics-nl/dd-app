@@ -1,0 +1,17 @@
+{
+  "name": "DD-app — dakinspectie",
+  "short_name": "DD-app",
+  "description": "B26-dakinspectie invullen op het dak",
+  "lang": "nl",
+  "start_url": "./#/vandaag",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F2F4",
+  "theme_color": "#FF6600",
+  "icons": [
+    { "src": "icons/icoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icoon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
